@@ -169,7 +169,7 @@ Thresholds live in `DEFAULT_THRESHOLDS` (`src/agent/config.js`) and are visible 
 | `thin-liquidity` | market cap < $100M **and** turnover < 2% | low |
 | `mint-authority-live` | mint authority present | high if mcap < $50M, else medium |
 | `freeze-authority-live` | freeze authority present | medium |
-| `holder-concentration` | top-1 ≥ 15% **or** top-20 ≥ 60% | medium |
+| `holder-concentration` | top-1 ≥ 25% **or** top-20 ≥ 90% | medium |
 | `supply-mismatch` | abs(on-chain vs CoinGecko supply) > 2% | low |
 | `monitor` | nothing fired | info |
 

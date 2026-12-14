@@ -67,8 +67,8 @@ export const DEFAULT_THRESHOLDS = {
   overheated24h: -3,
   thinMcap: 100_000_000,
   thinTurnover: 0.02,
-  concentrationTop1: 0.15,
-  concentrationTop20: 0.6,
+  concentrationTop1: 0.25,
+  concentrationTop20: 0.9,
   supplyMismatch: 0.02,
   attestCooldownSeconds: 3600,
 };

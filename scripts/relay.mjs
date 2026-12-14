@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { COINGECKO_BASE, RPC_MAINNET, WATCHLIST } from '../src/agent/config.js';
 import { fetchMarkets } from '../src/agent/coingecko.js';
 import { canonicalJson, sha256Hex } from '../src/agent/hash.js';
-import { checkWatchlist } from '../src/agent/solana.js';
+import { checkMint, checkWatchlist } from '../src/agent/solana.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -48,6 +48,27 @@ async function main() {
   } else {
     console.log(`[relay] Solana mainnet checks via ${rpcUrl}`);
     solana = await checkWatchlist(WATCHLIST, { rpcUrl });
+    const holderRpc = process.env.SOLANA_HOLDER_RPC || 'https://docs-demo.solana-mainnet.quiknode.pro/';
+    const missingHolders = WATCHLIST.filter((t) => t.mint && solana.results[t.id]?.found && solana.results[t.id]?.top1Share == null);
+    if (missingHolders.length) {
+      console.log(`[relay] holder data missing for ${missingHolders.map((t) => t.symbol).join(',')} — retrying via ${holderRpc}`);
+      for (const token of missingHolders) {
+        try {
+          const fallback = await checkMint({ mint: token.mint, rpcUrl: holderRpc });
+          if (fallback.top1Share != null) {
+            solana.results[token.id] = {
+              ...solana.results[token.id],
+              top1Share: fallback.top1Share,
+              top20Share: fallback.top20Share,
+              largest: fallback.largest,
+              holderRpc,
+            };
+          }
+        } catch (error) {
+          console.log(`[relay] holder fallback failed for ${token.symbol}: ${error.message}`);
+        }
+      }
+    }
     console.log(`[relay] slot ${solana.slot ?? 'n/a'} · ${Object.keys(solana.results).length} mints · ${solana.errors.length} errors`);
   }
 

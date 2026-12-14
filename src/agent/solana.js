@@ -77,16 +77,28 @@ export async function checkMint({ mint, rpcUrl = RPC_MAINNET, coingeckoTotalSupp
   let largest = [];
   let top1Share = null;
   let top20Share = null;
+  let holderError = null;
   try {
-    const accounts = await connection.getTokenLargestAccounts(new PublicKey(mint));
+    let accounts = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        accounts = await connection.getTokenLargestAccounts(new PublicKey(mint));
+        break;
+      } catch (error) {
+        lastError = error;
+        await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+      }
+    }
+    if (!accounts) throw lastError;
     largest = accounts.value.map((a) => ({ address: a.address, uiAmount: a.uiAmount ?? 0 }));
     if (supplyUi > 0 && largest.length) {
       const sum = largest.reduce((acc, a) => acc + a.uiAmount, 0);
       top1Share = largest[0].uiAmount / supplyUi;
       top20Share = sum / supplyUi;
     }
-  } catch {
-    // Holder data is best-effort; the mint safety checks remain valid.
+  } catch (error) {
+    holderError = error.message || 'getTokenLargestAccounts failed';
   }
 
   const supplyVsCoingecko = coingeckoTotalSupply && coingeckoTotalSupply > 0
@@ -105,6 +117,7 @@ export async function checkMint({ mint, rpcUrl = RPC_MAINNET, coingeckoTotalSupp
     freezeAuthority: parsed.freezeAuthority ?? null,
     top1Share,
     top20Share,
+    holderError,
     largest: largest.slice(0, 5),
     explorer: explorerAddress(mint, 'mainnet-beta'),
   };

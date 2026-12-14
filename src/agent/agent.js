@@ -25,6 +25,7 @@ function compactOnchain(check) {
     freezeAuthority: check.freezeAuthority ?? null,
     top1Share: check.top1Share ?? null,
     top20Share: check.top20Share ?? null,
+    holderError: check.holderError ?? null,
     explorer: check.explorer ?? null,
     error: check.error ?? null,
   };
