@@ -2,7 +2,7 @@
 
 **A grounded long-tail market agent for Solana.** Tailsign watches a six-asset Solana watchlist, pulls live market data from CoinGecko, verifies each token against its on-chain mint, applies a transparent rule engine, and produces a hash-pinned decision report. When a rule fires, the decision hash can be written to Solana devnet as a Memo transaction.
 
-Built for the Superteam Earn **Long Tail** hackathon (AI Agents track), December 2026.
+Built from scratch for the Superteam Earn **Long Tail** hackathon (AI Agents track) between 12 and 14 December 2026; the repository's first commit is 14 December 2026.
 
 - **Live app:** https://chrisdai-flash.github.io/tailsign/
 - **Demo video (under 3 minutes):** __VIDEO_URL__
@@ -258,7 +258,7 @@ GitHub Pages is the reference deployment. The workflow needs **Settings → Page
 
 ## Demo video
 
-__VIDEO_URL__ (under 3 minutes). The video shows: a live cycle against the relay, opening a signal's evidence, the receipt hashes, the devnet attestation flow, and the CLI reproducing the same report.
+__VIDEO_URL__ (under 3 minutes). The video shows: a live cycle against the relay, opening a signal's evidence, the receipt hashes, the devnet attestation flow, and the run history audit trail.
 
 If the video host is unavailable, the repository also contains `demo/tailsign-demo.mp4` with the same recording.
 

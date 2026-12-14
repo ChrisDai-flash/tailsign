@@ -36,7 +36,7 @@ Every cycle starts from the raw API response. `fetchMarkets()` stores the respon
 3. The static app tries live mode first, probes `api.coingecko.com/api/v3/ping`, and falls back to the relay if the probe fails or `forceRelay` is set.
 4. The UI labels the data source (`live` vs `relay`) and shows the SHA-256 on the receipt. Relay data is never presented as a live call.
 
-A relay cycle is still grounded: it evaluates the same watchlist with the same rules and re-runs Solana checks only if the browser can reach RPC. The snapshot age is visible in the header.
+A relay cycle is still grounded: it evaluates the same watchlist with the same rules and the Solana holder/mint checks captured in the same snapshot. The snapshot age is visible in the header.
 
 ## Rule engine
 
@@ -48,7 +48,7 @@ The engine intentionally uses transparent thresholds rather than an LLM. Each ru
 | `breakout-confirmed` | 24h change, turnover, position in 24h range | medium |
 | `reversal-watch` | 7d change, 24h change | medium |
 | `overheated` | 7d change, 24h change | medium |
-| `thin-liquidity` | market cap, turnover | low |
+| `thin-liquidity` | market cap, turnover (micro-caps scale to high) | low/high |
 | `mint-authority-live` | Solana mint account | high/medium |
 | `freeze-authority-live` | Solana mint account | medium |
 | `holder-concentration` | top token accounts / supply | medium |
