@@ -195,6 +195,8 @@ Signals are sorted by severity, then confidence, then symbol. The headline is th
 3. `npm run build`;
 4. deploy to GitHub Pages.
 
+The official mainnet RPC rate-limits `getTokenLargestAccounts` for CI IPs. When that happens the relay retries the holder read against `https://docs-demo.solana-mainnet.quiknode.pro/` and records which endpoint answered in `holderRpc`; price data always comes from the same CoinGecko request in that run.
+
 The app probes live CoinGecko first. On failure it loads the relay and labels the cycle `relay`. You can force this with **Settings → Always use relay** or the URL parameter `?forceRelay=1`.
 
 To build a snapshot manually:
@@ -250,9 +252,9 @@ GitHub Pages is the reference deployment. The workflow needs **Settings → Page
 ## Screenshots
 
 ![Dashboard](screenshots/01-dashboard.png)
-![Signal evidence](screenshots/02-signal-evidence.png)
-![Attestation receipt](screenshots/03-attestation.png)
-![CLI cycle](screenshots/04-cli.png)
+![Signals and hash-pinned receipt](screenshots/02-signals.png)
+![Signal evidence](screenshots/03-signal-evidence.png)
+![Devnet attestation receipt](screenshots/04-attestation.png)
 
 ## Demo video
 

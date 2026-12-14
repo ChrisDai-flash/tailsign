@@ -1,6 +1,6 @@
 {
   "name": "tailsign",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Grounded long-tail market agent for Solana: CoinGecko data in, signed on-chain attestations out.",
