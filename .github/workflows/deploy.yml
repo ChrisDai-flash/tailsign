@@ -33,7 +33,9 @@ jobs:
         run: npm test
 
       - name: Refresh relay snapshot from CoinGecko + Solana
+        if: github.event_name != 'push'
         continue-on-error: true
+        timeout-minutes: 8
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
