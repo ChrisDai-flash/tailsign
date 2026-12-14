@@ -10,3 +10,4 @@ public/data/cg-raw.tmp
 demo/*.webm
 demo/frames/
 screenshots/*.tmp.png
+.ssh/
