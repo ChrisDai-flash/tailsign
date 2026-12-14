@@ -303,9 +303,14 @@ function renderReceipt() {
       </div>
     </div>`;
   } else {
+    const copy = {
+      DISABLED: ['Attestation ready', 'manual', 'Auto-attest is off. Send the headline decision as a devnet memo transaction. Requires a funded burner wallet (~0.000005 SOL).'],
+      NO_WALLET: ['Attestation needs a wallet', 'no wallet', 'Generate or import a devnet burner wallet, fund it, then attest this decision.'],
+      COOLDOWN: ['Attestation cooling down', 'cooldown', 'This signal was attested within the last hour. The hash-pinned report is unchanged.'],
+    }[att.reason] ?? ['Attestation optional', 'devnet', 'Send the headline decision as a devnet memo transaction.'];
     attHtml = `<div class="attest-box">
-      <div class="attest-title"><span>Attestation ${esc(att.status)}</span><span class="sev sev-info">${esc(att.reason ?? 'optional')}</span></div>
-      <p>${h?.rule === 'monitor' ? 'No rule fired, so there is no decision to attest. The report is still hash-pinned.' : 'Send the headline decision as a devnet memo transaction. Requires a funded burner wallet (~0.000005 SOL).'}</p>
+      <div class="attest-title"><span>${esc(copy[0])}</span><span class="sev sev-info">${esc(copy[1])}</span></div>
+      <p>${h?.rule === 'monitor' ? 'No rule fired, so there is no decision to attest. The report is still hash-pinned.' : esc(copy[2])}</p>
       <div class="receipt-actions">
         <button class="btn btn-xs btn-primary" data-action="attest" ${h?.rule === 'monitor' ? 'disabled' : ''}>Attest headline</button>
         <button class="btn btn-xs btn-ghost" data-action="fund">Fund wallet</button>
