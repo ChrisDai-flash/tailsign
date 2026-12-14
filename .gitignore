@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.devnet-wallet.json
+*.log
+.DS_Store
+public/data/cg-raw.json
+public/data/cg-raw.tmp
+demo/*.webm
+demo/frames/
+screenshots/*.tmp.png

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tailsign — grounded long-tail agent for Solana</title>
+    <meta
+      name="description"
+      content="Tailsign turns CoinGecko market data into traceable signals, verifies claims against Solana on-chain data, and pins each report with a hash and an optional devnet memo attestation."
+    />
+    <meta name="theme-color" content="#070b10" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b10'/%3E%3Cpath d='M7 21c5-1 7-9 11-10s6 3 7 6' stroke='%233ddc97' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='17' r='2.2' fill='%234cc9f0'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="brand" data-nav="dashboard" aria-label="Tailsign home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="39" height="39" rx="11" fill="#0b1219" stroke="#1e2a36" />
+          <path d="M9 26.5c5.5-1 8-10 12.5-11.5S28 19 31 23" stroke="url(#lg)" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          <circle cx="31" cy="23" r="2.6" fill="#4cc9f0" />
+          <defs>
+            <linearGradient id="lg" x1="9" y1="26" x2="31" y2="15" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3ddc97" />
+              <stop offset="1" stop-color="#4cc9f0" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">
+          <strong>TAILSIGN</strong>
+          <em>grounded long-tail agent</em>
+        </span>
+      </button>
+
+      <nav class="nav" aria-label="Main">
+        <button class="nav-link is-active" data-nav="dashboard">Dashboard</button>
+        <button class="nav-link" data-nav="runs">Runs <span id="runs-count" class="count">0</span></button>
+        <button class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="top-actions">
+        <span id="source-pill" class="pill pill-muted" title="Data source of the last cycle">no data</span>
+        <span class="pill pill-network" title="Attestations settle on Solana devnet">devnet</span>
+        <button id="wallet-btn" class="btn btn-ghost btn-wallet">
+          <span class="wallet-dot" id="wallet-dot"></span>
+          <span id="wallet-label">Wallet</span>
+        </button>
+        <button id="settings-btn" class="icon-btn" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.2-2-3.4-2.1 1a7.7 7.7 0 0 0-2.6-1.5L14.4 3h-4l-.3 2.4A7.7 7.7 0 0 0 7.5 7L5.4 6l-2 3.4 2 1.2a7.8 7.8 0 0 0 0 3l-2 1.2 2 3.4 2.1-1a7.7 7.7 0 0 0 2.6 1.5l.3 2.4h4l.3-2.4a7.7 7.7 0 0 0 2.6-1.5l2.1 1 2-3.4-2-1.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section id="view-dashboard" class="view is-active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> autonomous · grounded · verifiable</div>
+            <h1>Signals for the long tail,<br /><span class="grad">signed on Solana.</span></h1>
+            <p>
+              CoinGecko market data drives every number. Solana mint accounts verify every safety claim.
+              Each cycle ends with a hash-pinned report and an optional devnet memo attestation.
+            </p>
+            <div class="hero-actions">
+              <button id="hero-run" class="btn btn-primary btn-lg"><span class="run-icon">▶</span> Run a cycle</button>
+              <button class="btn btn-quiet" data-nav="about">How it works <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="Last cycle summary">
+            <div class="stat"><span class="stat-k">data</span><span class="stat-v" id="stat-source">—</span></div>
+            <div class="stat"><span class="stat-k">last cycle</span><span class="stat-v" id="stat-cycle">—</span></div>
+            <div class="stat"><span class="stat-k">signals</span><span class="stat-v" id="stat-signals">—</span></div>
+            <div class="stat"><span class="stat-k">on-chain</span><span class="stat-v" id="stat-onchain">—</span></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="card card-watchlist">
+            <div class="card-head">
+              <div>
+                <h2>Watchlist</h2>
+                <p>Six Solana assets, from majors to the long tail.</p>
+              </div>
+              <div class="card-tools"><span id="watchlist-meta" class="muted"></span></div>
+            </div>
+            <div id="watchlist" class="watchlist"></div>
+            <div class="table-note">
+              <span>Prices, volume and 7d sparklines: CoinGecko <code>/coins/markets</code>.</span>
+              <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko</a>
+            </div>
+          </section>
+
+          <section class="card card-agent">
+            <div class="card-head">
+              <div>
+                <h2>Agent</h2>
+                <p>Policy engine + CoinGecko + Solana RPC.</p>
+              </div>
+              <span id="agent-status" class="status status-idle">idle</span>
+            </div>
+            <div class="agent-body">
+              <div class="pipeline" id="pipeline">
+                <div class="step" data-step="fetch"><span class="step-dot"></span><span class="step-name">CoinGecko</span><em>markets + 7d</em></div>
+                <div class="step" data-step="rules"><span class="step-dot"></span><span class="step-name">Rules</span><em>policy engine</em></div>
+                <div class="step" data-step="chain"><span class="step-dot"></span><span class="step-name">Solana</span><em>mints + holders</em></div>
+                <div class="step" data-step="attest"><span class="step-dot"></span><span class="step-name">Attest</span><em>devnet memo</em></div>
+              </div>
+              <div class="agent-controls">
+                <button id="run-btn" class="btn btn-primary"><span class="run-icon">▶</span> Run cycle</button>
+                <label class="switch" title="Run a cycle every N seconds">
+                  <input id="auto-toggle" type="checkbox" />
+                  <span class="slider"></span>
+                  <span class="switch-label">Auto</span>
+                </label>
+                <div class="cycle-info"><span id="cycle-countdown" class="mono">—</span><span class="muted">next</span></div>
+              </div>
+              <div class="agent-log" id="agent-log" aria-live="polite"></div>
+              <div class="agent-foot">
+                <span id="rpc-label" class="truncate"></span>
+                <button id="wallet-inline" class="link-btn">Agent wallet</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-signals">
+            <div class="card-head">
+              <div>
+                <h2>Signals</h2>
+                <p>Every figure is bound to a request snapshot.</p>
+              </div>
+              <div id="signal-filters" class="chips" role="group" aria-label="Filter signals"></div>
+            </div>
+            <div id="signals" class="signals"></div>
+          </section>
+
+          <section class="card card-receipt">
+            <div class="card-head">
+              <div>
+                <h2>Receipt</h2>
+                <p>Hash-pinned report + on-chain proof.</p>
+              </div>
+              <div class="card-tools">
+                <button id="export-btn" class="btn btn-xs btn-ghost">Export JSON</button>
+              </div>
+            </div>
+            <div id="receipt" class="receipt"></div>
+          </section>
+        </div>
+
+        <footer class="provenance" id="provenance"></footer>
+      </section>
+
+      <section id="view-runs" class="view">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span> local audit trail</div>
+            <h1>Runs</h1>
+            <p>Every cycle is stored in this browser with its source hash, Solana slot and attestation status.</p>
+          </div>
+          <div class="page-actions">
+            <button id="export-all" class="btn btn-ghost">Export all</button>
+            <button id="clear-runs" class="btn btn-quiet">Clear</button>
+          </div>
+        </div>
+        <div id="runs" class="runs"></div>
+      </section>
+
+      <section id="view-about" class="view">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span> the design</div>
+            <h1>Grounded by construction.</h1>
+            <p>
+              A market agent is only useful if you can audit what it saw, what it decided and what it did.
+              Tailsign makes all three explicit.
+            </p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <section class="card about-card">
+            <h2>What it does</h2>
+            <p>
+              Tailsign watches a six-token Solana watchlist. On every cycle it pulls one CoinGecko
+              <code>/coins/markets</code> response (price, volume, market cap, 1h/24h/7d moves and a 7-day
+              sparkline), checks each SPL mint on Solana mainnet for mint authority, freeze authority, top-holder
+              concentration and supply consistency, then evaluates a fixed policy.
+            </p>
+            <p>
+              The output is a report in which every figure carries its source URL and fetch timestamp, plus a
+              SHA-256 of the exact CoinGecko payload. When a rule fires and a funded devnet wallet is connected,
+              the agent writes the report hash into a Solana memo transaction. The signature is the receipt.
+            </p>
+            <h3>Why it is different</h3>
+            <ul class="ticks">
+              <li>No LLM in the decision path: no invented numbers, no temperature.</li>
+              <li>Deterministic thresholds, visible in the rule catalog below.</li>
+              <li>On-chain safety checks add facts that price data cannot see.</li>
+              <li>One API call per cycle keeps the agent inside public rate limits.</li>
+            </ul>
+          </section>
+
+          <section class="card about-card">
+            <h2>How CoinGecko is used</h2>
+            <ul class="ticks">
+              <li><code>/api/v3/coins/markets</code> with <code>ids</code>, <code>sparkline=true</code> and <code>price_change_percentage=1h,24h,7d</code>.</li>
+              <li>Turnover is derived as <code>total_volume / market_cap</code>; range position from <code>high_24h</code>/<code>low_24h</code>; 7d realised volatility from the sparkline.</li>
+              <li>The raw response is hashed (SHA-256) and stored with the report, so any number can be re-derived and checked.</li>
+              <li>An optional key field raises limits; keyless mode works for the demo endpoints.</li>
+            </ul>
+            <h3>How Solana is used</h3>
+            <ul class="ticks">
+              <li>Mainnet RPC reads each mint account: supply, decimals, mint authority, freeze authority.</li>
+              <li><code>getTokenLargestAccounts</code> measures top-1 / top-20 holder shares.</li>
+              <li>On-chain supply is compared with CoinGecko's total supply.</li>
+              <li>On devnet, the agent can write a memo transaction containing the report hash (fee ~0.000005 SOL).</li>
+            </ul>
+            <p class="muted small">
+              Solana is not decorative here: the mint-authority, freeze-authority, holder and supply checks are
+              first-class inputs to the signal engine.
+            </p>
+          </section>
+
+          <section class="card about-card span-2">
+            <div class="card-head compact">
+              <div><h2>Rule catalog</h2><p>Fixed thresholds, evaluated every cycle.</p></div>
+              <span class="muted small">defaults are in <code>src/agent/config.js</code></span>
+            </div>
+            <div id="rule-catalog" class="rule-catalog"></div>
+          </section>
+
+          <section class="card about-card">
+            <h2>Verify it yourself</h2>
+            <ol class="steps">
+              <li>Open a signal and follow its source link to the exact CoinGecko coin page.</li>
+              <li>Compare the mint address with Solana Explorer; check mint/freeze authority.</li>
+              <li>Download the report JSON and re-hash the CoinGecko payload.</li>
+              <li>If an attestation exists, open the signature on Solana Explorer and read the memo.</li>
+            </ol>
+            <div class="about-links">
+              <a class="btn btn-ghost" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API</a>
+              <a class="btn btn-ghost" href="https://explorer.solana.com/" target="_blank" rel="noreferrer">Solana Explorer</a>
+              <a class="btn btn-ghost" id="repo-link" href="#" target="_blank" rel="noreferrer">GitHub repo</a>
+            </div>
+          </section>
+
+          <section class="card about-card">
+            <h2>Limits & disclaimer</h2>
+            <p>
+              This is a research and monitoring tool, not financial advice. Signals are rule-based screens over
+              public data; they do not predict prices. The browser wallet is a devnet burner stored in
+              localStorage: never fund it with mainnet assets.
+            </p>
+            <p>
+              In restricted networks the app falls back to a relay snapshot produced by the repo's GitHub Action
+              from the same live endpoints; the snapshot is hash-pinned and labelled. Live mode calls CoinGecko
+              directly from your browser.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close="1"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h2 id="modal-title">Title</h2>
+          <button class="icon-btn" data-close="1" aria-label="Close">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

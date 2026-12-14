@@ -1,0 +1,24 @@
+{
+  "name": "tailsign",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Grounded long-tail market agent for Solana: CoinGecko data in, signed on-chain attestations out.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "relay": "node scripts/relay.mjs",
+    "agent": "node cli/agent.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "LIVE_TESTS=1 node --test test/live.test.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4",
+    "buffer": "^6.0.3"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}
