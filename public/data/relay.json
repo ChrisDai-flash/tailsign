@@ -1,6 +1,6 @@
 {
   "schema": "tailsign.relay.v1",
-  "generated_at": "2026-12-14T11:53:01.284Z",
+  "generated_at": "2026-12-14T11:58:03.792Z",
   "generated_by": "scripts/relay.mjs",
   "watchlist": [
     {
@@ -38,10 +38,10 @@
     "provider": "CoinGecko",
     "api": "/api/v3/coins/markets",
     "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana%2Cjupiter-exchange-solana%2Cpyth-network%2Cdogwifcoin%2Cjito-governance-token%2Cmarinade&order=market_cap_desc&per_page=250&page=1&sparkline=true&price_change_percentage=1h%2C24h%2C7d&locale=en",
-    "fetched_at": "2026-12-14T11:52:11.509Z",
+    "fetched_at": "2026-12-14T11:55:35.033Z",
     "http_status": 200,
-    "sha256": "58a12da16e7fb5b5a5001fbf6dd11f63d198210364f006f075776fc31275241b",
-    "bytes": 25608,
+    "sha256": "4525af9142617948a8d48af3d6b4568b722cc71258fe8db619c69175dc3757b0",
+    "bytes": 25609,
     "row_count": 6,
     "source": "relay",
     "authenticated": false,
@@ -51,28 +51,28 @@
         "symbol": "sol",
         "name": "Solana",
         "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-        "current_price": 57.19,
-        "market_cap": 33991711130,
+        "current_price": 57.24,
+        "market_cap": 34021212023,
         "market_cap_rank": 7,
-        "fully_diluted_valuation": 36557934495,
-        "total_volume": 1706546366,
+        "fully_diluted_valuation": 36589662575,
+        "total_volume": 1716302595,
         "high_24h": 58.21,
         "low_24h": 56.89,
-        "price_change_24h": -0.32285657497746456,
-        "price_change_percentage_24h": -0.54018,
-        "market_cap_change_24h": -190197005.79771423,
-        "market_cap_change_percentage_24h": -0.55643,
+        "price_change_24h": -0.2413901390002664,
+        "price_change_percentage_24h": -0.41996,
+        "market_cap_change_24h": -140313710.74339676,
+        "market_cap_change_percentage_24h": -0.41074,
         "circulating_supply": 594382014.9385351,
         "total_supply": 639255219.720439,
         "max_supply": null,
         "ath": 293.31,
-        "ath_change_percentage": -80.5017,
+        "ath_change_percentage": -80.48562,
         "ath_date": "2025-01-19T03:15:27.000Z",
         "atl": 0.500801,
-        "atl_change_percentage": 11319.86854,
+        "atl_change_percentage": 11329.28776,
         "atl_date": "2020-05-11T11:35:23.000Z",
         "roi": null,
-        "last_updated": "2026-12-14T11:51:54.000Z",
+        "last_updated": "2026-12-14T11:54:44.000Z",
         "sparkline_in_7d": {
           "price": [
             62.13974843023613,
@@ -246,7 +246,7 @@
           ]
         },
         "price_change_percentage_1h_in_currency": 0.0444,
-        "price_change_percentage_24h_in_currency": -0.54018,
+        "price_change_percentage_24h_in_currency": -0.41996,
         "price_change_percentage_7d_in_currency": -8.8671
       },
       {
@@ -254,28 +254,28 @@
         "symbol": "jup",
         "name": "Jupiter",
         "image": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
-        "current_price": 0.19918,
-        "market_cap": 661155395,
+        "current_price": 0.199173,
+        "market_cap": 661129564,
         "market_cap_rank": 80,
-        "fully_diluted_valuation": 1366677768,
-        "total_volume": 31488687,
+        "fully_diluted_valuation": 1366624374,
+        "total_volume": 31501182,
         "high_24h": 0.203655,
         "low_24h": 0.198926,
-        "price_change_24h": -0.003646115010346701,
-        "price_change_percentage_24h": -1.78146,
-        "market_cap_change_24h": -12098823.696796417,
-        "market_cap_change_percentage_24h": -1.79707,
+        "price_change_24h": -0.003437036682331196,
+        "price_change_percentage_24h": -1.69638,
+        "market_cap_change_24h": -11408793.717620134,
+        "market_cap_change_percentage_24h": -1.69638,
         "circulating_supply": 3319369204.37,
         "total_supply": 6861485413.205723,
         "max_supply": 10000000000,
         "ath": 2,
-        "ath_change_percentage": -90.04107,
+        "ath_change_percentage": -90.0414,
         "ath_date": "2024-01-31T07:02:47.000Z",
         "atl": 0.135801,
-        "atl_change_percentage": 46.67047,
+        "atl_change_percentage": 46.66562,
         "atl_date": "2026-02-12T10:35:44.000Z",
         "roi": null,
-        "last_updated": "2026-12-14T11:51:54.000Z",
+        "last_updated": "2026-12-14T11:54:44.000Z",
         "sparkline_in_7d": {
           "price": [
             0.21244975559040366,
@@ -449,7 +449,7 @@
           ]
         },
         "price_change_percentage_1h_in_currency": -0.5415,
-        "price_change_percentage_24h_in_currency": -1.78146,
+        "price_change_percentage_24h_in_currency": -1.69638,
         "price_change_percentage_7d_in_currency": -6.1835
       },
       {
@@ -457,28 +457,28 @@
         "symbol": "pyth",
         "name": "Pyth Network",
         "image": "https://coin-images.coingecko.com/coins/images/31924/large/pyth.png?1701245725",
-        "current_price": 0.04182336,
-        "market_cap": 329239980,
+        "current_price": 0.04181639,
+        "market_cap": 329302268,
         "market_cap_rank": 109,
-        "fully_diluted_valuation": 418084759,
-        "total_volume": 8765946,
+        "fully_diluted_valuation": 418163855,
+        "total_volume": 8694747,
         "high_24h": 0.0429683,
         "low_24h": 0.04087903,
-        "price_change_24h": 0.00055331,
-        "price_change_percentage_24h": 1.3653,
-        "market_cap_change_24h": 4240042,
-        "market_cap_change_percentage_24h": 1.30463,
+        "price_change_24h": 0.0005017,
+        "price_change_percentage_24h": 1.21434,
+        "market_cap_change_24h": 3950867,
+        "market_cap_change_percentage_24h": 1.21434,
         "circulating_supply": 7874957716.470671,
         "total_supply": 10000000000,
         "max_supply": 10000000000,
         "ath": 1.2,
-        "ath_change_percentage": -96.50414,
+        "ath_change_percentage": -96.50472,
         "ath_date": "2024-03-15T23:01:15.000Z",
         "atl": 0.02953453,
-        "atl_change_percentage": 41.60836,
+        "atl_change_percentage": 41.58473,
         "atl_date": "2026-06-06T05:03:00.000Z",
         "roi": null,
-        "last_updated": "2026-12-14T11:51:54.000Z",
+        "last_updated": "2026-12-14T11:54:44.000Z",
         "sparkline_in_7d": {
           "price": [
             0.04186980005628452,
@@ -652,7 +652,7 @@
           ]
         },
         "price_change_percentage_1h_in_currency": -0.38,
-        "price_change_percentage_24h_in_currency": 1.3653,
+        "price_change_percentage_24h_in_currency": 1.21434,
         "price_change_percentage_7d_in_currency": -0.6841
       },
       {
@@ -660,28 +660,28 @@
         "symbol": "wif",
         "name": "dogwifhat",
         "image": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
-        "current_price": 0.112939,
-        "market_cap": 112815668,
+        "current_price": 0.112945,
+        "market_cap": 112823654,
         "market_cap_rank": 213,
-        "fully_diluted_valuation": 112815668,
-        "total_volume": 16975927,
+        "fully_diluted_valuation": 112823654,
+        "total_volume": 16983359,
         "high_24h": 0.116483,
         "low_24h": 0.111912,
-        "price_change_24h": -0.000719784173692756,
-        "price_change_percentage_24h": -0.64505,
-        "market_cap_change_24h": -720769.3300425112,
-        "market_cap_change_percentage_24h": -0.63484,
+        "price_change_24h": -0.000669407443314105,
+        "price_change_percentage_24h": -0.58919,
+        "market_cap_change_24h": -668688.7621276975,
+        "market_cap_change_percentage_24h": -0.58919,
         "circulating_supply": 998926392,
         "total_supply": 998926392,
         "max_supply": 998926392,
         "ath": 4.83,
-        "ath_change_percentage": -97.65952,
+        "ath_change_percentage": -97.65939,
         "ath_date": "2024-03-31T01:34:58.000Z",
         "atl": 0.00155464,
-        "atl_change_percentage": 7164.62902,
+        "atl_change_percentage": 7165.03004,
         "atl_date": "2023-12-12T23:13:50.000Z",
         "roi": null,
-        "last_updated": "2026-12-14T11:51:54.000Z",
+        "last_updated": "2026-12-14T11:54:44.000Z",
         "sparkline_in_7d": {
           "price": [
             0.12525348603248818,
@@ -855,7 +855,7 @@
           ]
         },
         "price_change_percentage_1h_in_currency": -0.6876,
-        "price_change_percentage_24h_in_currency": -0.64505,
+        "price_change_percentage_24h_in_currency": -0.58919,
         "price_change_percentage_7d_in_currency": -10.4902
       },
       {
@@ -863,28 +863,28 @@
         "symbol": "jto",
         "name": "Jito",
         "image": "https://coin-images.coingecko.com/coins/images/33228/large/jto.png?1701137022",
-        "current_price": 0.157477,
-        "market_cap": 86982419,
+        "current_price": 0.157522,
+        "market_cap": 86999710,
         "market_cap_rank": 246,
-        "fully_diluted_valuation": 157490231,
-        "total_volume": 12533245,
+        "fully_diluted_valuation": 157521537,
+        "total_volume": 12791110,
         "high_24h": 0.162085,
         "low_24h": 0.152563,
-        "price_change_24h": 0.00156335,
-        "price_change_percentage_24h": 1.03819,
-        "market_cap_change_24h": 870912,
-        "market_cap_change_percentage_24h": 1.01138,
+        "price_change_24h": 0.00149581,
+        "price_change_percentage_24h": 0.9587,
+        "market_cap_change_24h": 826136,
+        "market_cap_change_percentage_24h": 0.95869,
         "circulating_supply": 552303585.6,
         "total_supply": 1000000000,
         "max_supply": null,
         "ath": 6.01,
-        "ath_change_percentage": -97.3813,
+        "ath_change_percentage": -97.38055,
         "ath_date": "2023-12-07T08:04:48.000Z",
         "atl": 0.146452,
-        "atl_change_percentage": 7.52751,
+        "atl_change_percentage": 7.55813,
         "atl_date": "2026-12-11T08:04:00.000Z",
         "roi": null,
-        "last_updated": "2026-12-14T11:51:54.000Z",
+        "last_updated": "2026-12-14T11:54:44.000Z",
         "sparkline_in_7d": {
           "price": [
             0.15934416208248398,
@@ -1058,7 +1058,7 @@
           ]
         },
         "price_change_percentage_1h_in_currency": -0.3181,
-        "price_change_percentage_24h_in_currency": 1.03819,
+        "price_change_percentage_24h_in_currency": 0.9587,
         "price_change_percentage_7d_in_currency": -2.7494
       },
       {
@@ -1066,28 +1066,28 @@
         "symbol": "mnde",
         "name": "Marinade",
         "image": "https://coin-images.coingecko.com/coins/images/18867/large/c1.png?1750668234",
-        "current_price": 0.01734095,
-        "market_cap": 9475025,
+        "current_price": 0.01734779,
+        "market_cap": 9478830,
         "market_cap_rank": 1076,
-        "fully_diluted_valuation": 12138519,
-        "total_volume": 8904.28,
+        "fully_diluted_valuation": 12143393,
+        "total_volume": 8906.76,
         "high_24h": 0.01839983,
         "low_24h": 0.01720013,
-        "price_change_24h": 0.00007878,
-        "price_change_percentage_24h": 0.43095,
-        "market_cap_change_24h": 42976,
-        "market_cap_change_percentage_24h": 0.45564,
+        "price_change_24h": 0.00008769,
+        "price_change_percentage_24h": 0.50803,
+        "market_cap_change_24h": 47912,
+        "market_cap_change_percentage_24h": 0.50803,
         "circulating_supply": 546399977,
         "total_supply": 699996719.1378933,
         "max_supply": 1000000000,
         "ath": 1.64,
-        "ath_change_percentage": -98.9428,
+        "ath_change_percentage": -98.94238,
         "ath_date": "2021-10-08T16:00:00.000Z",
         "atl": 0.01449173,
-        "atl_change_percentage": 19.66095,
+        "atl_change_percentage": 19.70814,
         "atl_date": "2026-12-04T23:11:10.000Z",
         "roi": null,
-        "last_updated": "2026-12-14T11:51:54.000Z",
+        "last_updated": "2026-12-14T11:54:44.000Z",
         "sparkline_in_7d": {
           "price": [
             0.017252857545045443,
@@ -1261,7 +1261,7 @@
           ]
         },
         "price_change_percentage_1h_in_currency": 0.0446,
-        "price_change_percentage_24h_in_currency": 0.43095,
+        "price_change_percentage_24h_in_currency": 0.50803,
         "price_change_percentage_7d_in_currency": 0.3955
       }
     ]
@@ -1269,17 +1269,17 @@
   "solana": {
     "rpc": "https://api.mainnet-beta.solana.com",
     "network": "mainnet-beta",
-    "checked_at": "2026-12-14T11:53:01.284Z",
-    "slot": 481399175,
+    "checked_at": "2026-12-14T11:58:02.003Z",
+    "slot": 481400119,
     "degraded": false,
     "results": {
       "solana": {
         "found": true,
         "mint": null,
         "native": true,
-        "slot": 481399175,
+        "slot": 481400119,
         "decimals": 9,
-        "supplyUi": 639255191.7597103,
+        "supplyUi": 639255191.1280854,
         "mintAuthority": null,
         "freezeAuthority": null,
         "top1Share": null,
@@ -1290,76 +1290,191 @@
         "found": true,
         "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
         "native": false,
-        "slot": 481399207,
+        "slot": 481400148,
         "decimals": 6,
         "supplyUi": 6861485325.991682,
         "supplyVsCoingecko": null,
         "mintAuthority": null,
         "freezeAuthority": null,
-        "top1Share": null,
-        "top20Share": null,
-        "largest": [],
-        "explorer": "https://explorer.solana.com/address/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?cluster=mainnet-beta"
+        "top1Share": 0.247759766193653,
+        "top20Share": 0.8356990313812038,
+        "holderError": "429 Too Many Requests:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429, \"message\":\"Too many requests for a specific RPC call\"}, \"id\": \"0543f6dd-2ed1-40b7-96de-35d194988ea1\" } \r\n",
+        "largest": [
+          {
+            "address": "6G4XDSge4txj5tBkA5gZqefXXE3BRxqA37Yb1pmrHv6N",
+            "uiAmount": 1700000000.10888
+          },
+          {
+            "address": "26ddLrqXDext6caX1gRxARePN4kzajyGiAUz9JmzmTGQ",
+            "uiAmount": 1682700001.58308
+          },
+          {
+            "address": "DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T",
+            "uiAmount": 202268611.628459
+          },
+          {
+            "address": "K6U4dQ8jANMEqQQycXYiDcf3172NGefpQBzdDbavQbA",
+            "uiAmount": 173404950.752821
+          },
+          {
+            "address": "79S8nKFYLog9dD8sQaYPnxKFda8sEPJwuhXNwng8zhdX",
+            "uiAmount": 159890361
+          }
+        ],
+        "explorer": "https://explorer.solana.com/address/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?cluster=mainnet-beta",
+        "holderRpc": "https://docs-demo.solana-mainnet.quiknode.pro/"
       },
       "pyth-network": {
         "found": true,
         "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
         "native": false,
-        "slot": 481399247,
+        "slot": 481400283,
         "decimals": 6,
         "supplyUi": 9999957716.470673,
         "supplyVsCoingecko": null,
         "mintAuthority": null,
         "freezeAuthority": null,
-        "top1Share": null,
-        "top20Share": null,
-        "largest": [],
-        "explorer": "https://explorer.solana.com/address/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3?cluster=mainnet-beta"
+        "top1Share": 0.12721867473868803,
+        "top20Share": 0.8248036477743498,
+        "holderError": "429 Too Many Requests:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429, \"message\":\"Too many requests for a specific RPC call\"}, \"id\": \"0a765b1e-99a7-484d-850c-d68171946baa\" } \r\n",
+        "largest": [
+          {
+            "address": "23KfDBTdpaBqfn8aUeoEDgfGJ5368gpnyYGfNkKcECqM",
+            "uiAmount": 1272181368.132316
+          },
+          {
+            "address": "Gnyw7rZykLq9FjLMzsu6nAryMJijy5FjCEbxxdkymRwk",
+            "uiAmount": 584610336.001007
+          },
+          {
+            "address": "3XSoALqyVbG1ZMgmTwNcuUf294LzjUj7Mvy7MgA7YNVk",
+            "uiAmount": 574885828.362834
+          },
+          {
+            "address": "5ULtZcyfuWvKuwB555WN4W1vsVW4F3yHU9UW1Gd7kAWy",
+            "uiAmount": 512274487.155953
+          },
+          {
+            "address": "52AXihP4T7dgtfxFMjjLBFVGucNvHmxMW5GkvM1vQyFU",
+            "uiAmount": 468401340.459678
+          }
+        ],
+        "explorer": "https://explorer.solana.com/address/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3?cluster=mainnet-beta",
+        "holderRpc": "https://docs-demo.solana-mainnet.quiknode.pro/"
       },
       "dogwifcoin": {
         "found": true,
         "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
         "native": false,
-        "slot": 481399287,
+        "slot": 481400412,
         "decimals": 6,
         "supplyUi": 998836217.176732,
         "supplyVsCoingecko": null,
         "mintAuthority": null,
         "freezeAuthority": null,
-        "top1Share": null,
-        "top20Share": null,
-        "largest": [],
-        "explorer": "https://explorer.solana.com/address/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm?cluster=mainnet-beta"
+        "top1Share": 0.1760923114460835,
+        "top20Share": 0.8233845288483687,
+        "holderError": "429 Too Many Requests:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429, \"message\":\"Too many requests for a specific RPC call\"}, \"id\": \"59a231b8-0da6-4888-9737-d0054875ba03\" } \r\n",
+        "largest": [
+          {
+            "address": "9HSgJUDbGigu6Qj1ya1yuwGqg8CAatEMra8sWwDRA7rH",
+            "uiAmount": 175887378.238713
+          },
+          {
+            "address": "7XX64f8UKE1nxNCSwncCUj3c2FJYdXHmDV5xd5DRdFky",
+            "uiAmount": 109101533.702538
+          },
+          {
+            "address": "CL3JyGFrc4PLM1mJKpW8pn67zWMtv7982GdfR17qhdqb",
+            "uiAmount": 40000013.141598
+          },
+          {
+            "address": "CcRruWbFHGH3AqtXypZtubLKyjWzn1S5Ecc7KKEZpzvP",
+            "uiAmount": 22981130.257169
+          },
+          {
+            "address": "f8BZkbFaYovWavGM8bqdYCfSjpj5GhHL8LSjpXvXfsn",
+            "uiAmount": 22179575.839318
+          }
+        ],
+        "explorer": "https://explorer.solana.com/address/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm?cluster=mainnet-beta",
+        "holderRpc": "https://docs-demo.solana-mainnet.quiknode.pro/"
       },
       "jito-governance-token": {
         "found": true,
         "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
         "native": false,
-        "slot": 481399325,
+        "slot": 481400537,
         "decimals": 9,
         "supplyUi": 985840275.650116,
         "supplyVsCoingecko": null,
         "mintAuthority": null,
         "freezeAuthority": null,
-        "top1Share": null,
-        "top20Share": null,
-        "largest": [],
-        "explorer": "https://explorer.solana.com/address/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL?cluster=mainnet-beta"
+        "top1Share": 0.21316996543464273,
+        "top20Share": 0.9185118751191915,
+        "holderError": "429 Too Many Requests:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429, \"message\":\"Too many requests for a specific RPC call\"}, \"id\": \"bdea0bb9-00ff-4493-96ff-335619248b8b\" } \r\n",
+        "largest": [
+          {
+            "address": "2Ch9AWnbAaummLkWTTtNgTAvrFq8YMATUaaN77TB2Y6C",
+            "uiAmount": 210151537.4844139
+          },
+          {
+            "address": "39UEXZFE38ypxswoL12vKE2tG8Ab2vJvEQDY2VsiBNvX",
+            "uiAmount": 59830602.85779415
+          },
+          {
+            "address": "4AxcNk9TY2df2XNzyHHJAQMHs3TxdtqihDUtfqchXRBi",
+            "uiAmount": 55289457.37276495
+          },
+          {
+            "address": "GAXBfxvDvunuCbF3kmH8QDiV5CA7478zcZZ47PvNJ67g",
+            "uiAmount": 43039906.89162722
+          },
+          {
+            "address": "2Dg9hxP2TWTSD6Z2Rsma3X49PM5aSGrZLQXnS3N93BJP",
+            "uiAmount": 38251167.12710705
+          }
+        ],
+        "explorer": "https://explorer.solana.com/address/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL?cluster=mainnet-beta",
+        "holderRpc": "https://docs-demo.solana-mainnet.quiknode.pro/"
       },
       "marinade": {
         "found": true,
         "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
         "native": false,
-        "slot": 481399366,
+        "slot": 481400667,
         "decimals": 9,
         "supplyUi": 699996719.1344484,
         "supplyVsCoingecko": null,
         "mintAuthority": null,
         "freezeAuthority": null,
-        "top1Share": null,
-        "top20Share": null,
-        "largest": [],
-        "explorer": "https://explorer.solana.com/address/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey?cluster=mainnet-beta"
+        "top1Share": 0.2194296335078024,
+        "top20Share": 0.9456908579772176,
+        "holderError": "429 Too Many Requests:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429, \"message\":\"Too many requests for a specific RPC call\"}, \"id\": \"c83b42fe-96f4-448d-a0e0-23973c6aced1\" } \r\n",
+        "largest": [
+          {
+            "address": "GR1LBT4cU89cJWE74CP6BsJTf2kriQ9TX59tbDsfxgSi",
+            "uiAmount": 153600023.5363361
+          },
+          {
+            "address": "H988v6sNu4dw911AeUo6fy5RsTkDtyfcTAMNpdq1Mo6u",
+            "uiAmount": 117197586.9546973
+          },
+          {
+            "address": "7RFgHEGbNirfaSyF6FLYhy3uq1VPyABwjdc1YBhuPFcW",
+            "uiAmount": 50227388.5649099
+          },
+          {
+            "address": "G5AxzZuXx2y4HMCuzc6vNe3qfFPPQJRPQ72TEX1meY2v",
+            "uiAmount": 36116209.35653996
+          },
+          {
+            "address": "94dFb62HVvv82GtGkkr1iuL9oCcABEii8ybVH4mFKVBA",
+            "uiAmount": 30654345
+          }
+        ],
+        "explorer": "https://explorer.solana.com/address/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey?cluster=mainnet-beta",
+        "holderRpc": "https://docs-demo.solana-mainnet.quiknode.pro/"
       }
     },
     "errors": []
@@ -1368,9 +1483,9 @@
     "market_data": "CoinGecko API — https://www.coingecko.com/en/api",
     "onchain": "Solana mainnet-beta via JSON-RPC"
   },
-  "snapshot_sha256": "d78305975fe4348e57e19e2e189e805199799d2102a8e7d8a555a984c3c26326",
+  "snapshot_sha256": "ede9b10fb8df87be6b696cb0398d46ecbaca122a418cd331b2941a906bbd8489",
   "build": {
-    "started_at": "2026-12-14T11:52:11.027Z",
-    "finished_at": "2026-12-14T11:53:01.285Z"
+    "started_at": "2026-12-14T11:55:34.543Z",
+    "finished_at": "2026-12-14T11:58:03.794Z"
   }
 }

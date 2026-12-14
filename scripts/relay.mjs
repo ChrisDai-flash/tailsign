@@ -62,6 +62,7 @@ async function main() {
               top20Share: fallback.top20Share,
               largest: fallback.largest,
               holderRpc,
+              holderError: null,
             };
           }
         } catch (error) {

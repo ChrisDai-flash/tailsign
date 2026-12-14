@@ -177,9 +177,10 @@ export function evaluateToken(row, onchain, thresholds, nowIso) {
   }
 
   if (m.mcap != null && m.turnover != null && m.mcap < thresholds.thinMcap && m.turnover < thresholds.thinTurnover) {
+    const microCap = m.mcap < 10_000_000 && m.turnover < 0.001;
     add(
       'thin-liquidity',
-      'low',
+      microCap ? 'high' : 'low',
       'Thin liquidity in the long tail',
       `${row.symbol?.toUpperCase()} has a ${fmtCompact(m.mcap)} market cap but only ${fmtShare(m.turnover)} turnover. Thin books amplify both entries and exits.`,
       [
@@ -187,7 +188,7 @@ export function evaluateToken(row, onchain, thresholds, nowIso) {
         evidence('24h volume', fmtCompact(m.volume), null),
         evidence('Volume / market cap', fmtShare(m.turnover), null),
       ],
-      0.85,
+      microCap ? 0.9 : 0.85,
     );
   }
 
@@ -285,7 +286,7 @@ export const RULE_CATALOG = [
   { rule: 'breakout-confirmed', severity: 'medium', description: '24h gain with above-threshold turnover and price near the top of the daily range.' },
   { rule: 'reversal-watch', severity: 'medium', description: 'A down week that has just turned positive over 24h.' },
   { rule: 'overheated', severity: 'medium', description: 'A strong week followed by a negative 24h print.' },
-  { rule: 'thin-liquidity', severity: 'low', description: 'Small market cap with very low turnover.' },
+  { rule: 'thin-liquidity', severity: 'low/high', description: 'Small market cap with very low turnover; micro-caps below $10M and 0.1% turnover are high risk.' },
   { rule: 'mint-authority-live', severity: 'high/medium', description: 'Solana mint authority can still issue new supply.' },
   { rule: 'freeze-authority-live', severity: 'medium', description: 'Solana freeze authority can still freeze token accounts.' },
   { rule: 'holder-concentration', severity: 'medium', description: 'Top token accounts hold a large share of supply.' },

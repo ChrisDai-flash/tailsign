@@ -166,7 +166,7 @@ Thresholds live in `DEFAULT_THRESHOLDS` (`src/agent/config.js`) and are visible 
 | `breakout-confirmed` | 24h ≥ +6%, turnover ≥ 8%, range position ≥ 75% | medium |
 | `reversal-watch` | 7d ≤ -15% **and** 24h ≥ +3% | medium |
 | `overheated` | 7d ≥ +25% **and** 24h ≤ -3% | medium |
-| `thin-liquidity` | market cap < $100M **and** turnover < 2% | low |
+| `thin-liquidity` | market cap < $100M **and** turnover < 2%; high if mcap < $10M **and** turnover < 0.1% | low/high |
 | `mint-authority-live` | mint authority present | high if mcap < $50M, else medium |
 | `freeze-authority-live` | freeze authority present | medium |
 | `holder-concentration` | top-1 ≥ 25% **or** top-20 ≥ 90% | medium |
