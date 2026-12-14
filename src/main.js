@@ -364,7 +364,7 @@ function renderProvenance() {
     </div>
     <div class="prov-note">
       Every number above is read from the listed sources; the report hash pins the exact payload.
-      Data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API</a>.
+      Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">CoinGecko</a>.
       On-chain reads via <a href="${esc(solanaUrl)}" target="_blank" rel="noreferrer">Solana</a>.
     </div>`;
 }

@@ -5,7 +5,7 @@
 Built from scratch for the Superteam Earn **Long Tail** hackathon (AI Agents track) between 12 and 14 December 2026; the repository's first commit is 14 December 2026.
 
 - **Live app:** https://chrisdai-flash.github.io/tailsign/
-- **Demo video (under 3 minutes):** __VIDEO_URL__
+- **Demo video (46 seconds):** [demo/tailsign-demo.mp4](demo/tailsign-demo.mp4) — repository copy; the public YouTube/Loom/X upload is linked from the Superteam submission.
 - **Repository:** https://github.com/ChrisDai-flash/tailsign
 
 ![Tailsign dashboard](screenshots/01-dashboard.png)
@@ -70,6 +70,8 @@ npm run preview      # serves dist/ at http://127.0.0.1:4173
 ```
 
 The app starts by loading `public/data/relay.json` and running a cycle against it. If your network can reach `api.coingecko.com`, the **Run cycle** button uses the live API instead and the header switches from `relay` to `live · coingecko`.
+
+Settings and URL parameters can override endpoints without a rebuild: `?forceRelay=1`, `?rpcMain=<url>`, `?rpcDevnet=<url>`, `?relay=<url>`.
 
 ### Environment
 
@@ -254,13 +256,13 @@ GitHub Pages is the reference deployment. The workflow needs **Settings → Page
 ![Dashboard](screenshots/01-dashboard.png)
 ![Signals and hash-pinned receipt](screenshots/02-signals.png)
 ![Signal evidence](screenshots/03-signal-evidence.png)
-![Devnet attestation receipt](screenshots/04-attestation.png)
+![Attestation-ready receipt](screenshots/04-receipt.png)
 
 ## Demo video
 
-__VIDEO_URL__ (under 3 minutes). The video shows: a live cycle against the relay, opening a signal's evidence, the receipt hashes, the devnet attestation flow, and the run history audit trail.
+[demo/tailsign-demo.mp4](demo/tailsign-demo.mp4) (46 seconds, under the 3-minute limit). The video shows: a live cycle against the relay, the wallet, a signal's evidence, the hash-pinned receipt, the run history, and the rule catalog.
 
-If the video host is unavailable, the repository also contains `demo/tailsign-demo.mp4` with the same recording.
+The recording is the same file referenced at the top of this README. It keeps the attestation in its honest `MANUAL` state: no devnet SOL was available to the build environment, so no attestation transaction is signed in the video. The attestation path itself is covered by tests and the receipt explains the funding requirement.
 
 ## Limitations and honesty
 
